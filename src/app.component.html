@@ -1,0 +1,78 @@
+<div class="min-h-screen text-slate-800 p-4 sm:p-6 lg:p-8">
+  <main class="max-w-7xl mx-auto">
+    
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-amber-800">Corazones Dorados</h1>
+      <p class="text-amber-700/80 mt-2">Monitoreo de bienestar en tiempo real</p>
+    </header>
+
+    @if (patientData(); as data) {
+
+      <!-- Fall Alert -->
+      @if (data.fallDetected) {
+        <div class="bg-red-500 text-white rounded-xl shadow-lg p-6 mb-8 flex items-center space-x-4 animate-pulse">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-12 h-12">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+          <div>
+            <h2 class="text-2xl font-bold">¡ALERTA DE CAÍDA!</h2>
+            <p class="text-lg">Se ha detectado una posible caída. Por favor, verifique el estado del paciente de inmediato.</p>
+          </div>
+        </div>
+      }
+
+      <!-- Main Data Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <app-data-panel 
+          title="Ubicación Actual" 
+          [value]="data.currentRoom" 
+          [iconPath]="locationIcon" 
+        />
+        <app-data-panel 
+          title="Pasos Diarios" 
+          [value]="data.dailyStepCount"
+          unit="pasos" 
+          [iconPath]="stepsIcon"
+          colorClass="text-green-600"
+        />
+        <app-data-panel 
+          title="Temperatura Corporal" 
+          [value]="data.currentTemperature | number:'1.1-1'"
+          unit="°C" 
+          [iconPath]="tempIcon"
+          colorClass="text-blue-600"
+        />
+        <app-data-panel 
+          title="Nivel de Actividad" 
+          [value]="getActivityText(data.activityLevel)"
+          [iconPath]="activityIcon"
+          colorClass="text-purple-600"
+        />
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <app-history-chart 
+          title="Historial de Movimiento (últimas 24h)"
+          chartType="bar"
+          [data]="data.movementHistory"
+        />
+        <app-history-chart
+          title="Historial de Temperatura (últimas 24h)"
+          chartType="line"
+          [data]="data.temperatureHistory"
+          unit="°C"
+        />
+      </div>
+      
+      <!-- Footer Info -->
+      <footer class="text-center mt-8 text-sm text-slate-500">
+        <p>Paciente ID: {{ data.patientId }}</p>
+        <p>Última actualización: {{ lastUpdate() | date:'fullDate' }} a las {{ lastUpdate() | date:'shortTime' }}</p>
+      </footer>
+    } @else {
+      <p class="text-center text-lg text-amber-700">Cargando datos del paciente...</p>
+    }
+  </main>
+</div>

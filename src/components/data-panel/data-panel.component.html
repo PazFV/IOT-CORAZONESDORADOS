@@ -1,0 +1,18 @@
+<div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-amber-400 flex items-center space-x-4 h-full">
+  <div class="flex-shrink-0">
+    <div class="bg-amber-100 p-3 rounded-full">
+      <svg [class]="'w-6 h-6 ' + colorClass()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="iconPath()" />
+      </svg>
+    </div>
+  </div>
+  <div>
+    <p class="text-sm font-medium text-slate-500">{{ title() }}</p>
+    <p class="text-2xl font-bold text-slate-800">
+      {{ value() }}
+      @if (unit()) {
+        <span class="text-base font-medium text-slate-600">{{ unit() }}</span>
+      }
+    </p>
+  </div>
+</div>

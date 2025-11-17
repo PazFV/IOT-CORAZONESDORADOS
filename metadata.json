@@ -1,0 +1,5 @@
+{
+  "name": "Corazones Dorados",
+  "description": "Una aplicación para monitorear la actividad y el bienestar de personas a través de dispositivos IoT, mostrando datos de movimiento y temperatura en tiempo real con un diseño elegante y claro.",
+  "requestFramePermissions": []
+}
