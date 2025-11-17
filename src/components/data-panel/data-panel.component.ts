@@ -11,7 +11,8 @@ import { CommonModule } from '@angular/common';
 export class DataPanelComponent {
   title = input.required<string>();
   value = input.required<string | number>();
+  subValue = input<string>('');
   unit = input<string>('');
   iconPath = input.required<string>();
-  colorClass = input<string>('text-amber-600');
+  colorClass = input<string>('text-yellow-700');
 }

@@ -11,4 +11,6 @@ export interface PatientData {
   movementHistory: ActivityLevel[];
   currentTemperature: number;
   temperatureHistory: number[];
+  currentHeartRate: number;
+  heartRateHistory: number[];
 }

@@ -3,11 +3,12 @@
     
     <!-- Header -->
     <header class="text-center mb-8">
-      <h1 class="font-display text-4xl sm:text-5xl font-bold text-amber-800">Corazones Dorados</h1>
-      <p class="text-amber-700/80 mt-2">Monitoreo de bienestar en tiempo real</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-yellow-900">Corazones Dorados</h1>
+      <p class="text-yellow-800/80 mt-2">Monitoreo de bienestar en tiempo real</p>
     </header>
 
     @if (patientData(); as data) {
+      @let status = patientStatus();
 
       <!-- Fall Alert -->
       @if (data.fallDetected) {
@@ -21,6 +22,21 @@
           </div>
         </div>
       }
+
+      <!-- Status Card -->
+      <div class="mb-8 p-4 rounded-xl shadow-md" 
+           [class.bg-green-100]="status.level === 'ok'"
+           [class.bg-blue-100]="status.level === 'info'"
+           [class.bg-yellow-200]="status.level === 'warning'"
+           [class.bg-red-200]="status.level === 'alert'">
+        <p class="text-center font-semibold"
+           [class.text-green-800]="status.level === 'ok'"
+           [class.text-blue-800]="status.level === 'info'"
+           [class.text-yellow-800]="status.level === 'warning'"
+           [class.text-red-800]="status.level === 'alert'">
+          Estado General: {{ status.text }}
+        </p>
+      </div>
 
       <!-- Main Data Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
@@ -36,6 +52,13 @@
           [iconPath]="stepsIcon"
           colorClass="text-green-600"
         />
+         <app-data-panel 
+          title="Ritmo Cardíaco" 
+          [value]="data.currentHeartRate"
+          unit="BPM" 
+          [iconPath]="heartIcon"
+          colorClass="text-red-600"
+        />
         <app-data-panel 
           title="Temperatura Corporal" 
           [value]="data.currentTemperature | number:'1.1-1'"
@@ -43,36 +66,52 @@
           [iconPath]="tempIcon"
           colorClass="text-blue-600"
         />
-        <app-data-panel 
-          title="Nivel de Actividad" 
-          [value]="getActivityText(data.activityLevel)"
-          [iconPath]="activityIcon"
-          colorClass="text-purple-600"
-        />
       </div>
 
       <!-- Charts Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <app-history-chart 
-          title="Historial de Movimiento (últimas 24h)"
-          chartType="bar"
-          [data]="data.movementHistory"
-        />
-        <app-history-chart
-          title="Historial de Temperatura (últimas 24h)"
-          chartType="line"
-          [data]="data.temperatureHistory"
-          unit="°C"
-        />
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1">
+           <app-data-panel 
+            class="h-full"
+            title="Estado Actual" 
+            [value]="getStatusText(data.isMoving)"
+            [subValue]="timeSinceLastMovementText()"
+            [iconPath]="activityIcon"
+            colorClass="text-purple-600"
+            />
+        </div>
+        <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <app-history-chart 
+                title="Historial de Movimiento (24h)"
+                chartType="bar"
+                [data]="data.movementHistory"
+            />
+            <app-history-chart
+                title="Historial de Temperatura (24h)"
+                chartType="line"
+                [data]="data.temperatureHistory"
+                unit="°C"
+                lineColor="#3b82f6"
+            />
+        </div>
+         <div class="lg:col-span-3">
+            <app-history-chart
+              title="Historial de Ritmo Cardíaco (24h)"
+              chartType="line"
+              [data]="data.heartRateHistory"
+              unit="BPM"
+              lineColor="#ef4444"
+            />
+         </div>
       </div>
       
       <!-- Footer Info -->
       <footer class="text-center mt-8 text-sm text-slate-500">
         <p>Paciente ID: {{ data.patientId }}</p>
-        <p>Última actualización: {{ lastUpdate() | date:'fullDate' }} a las {{ lastUpdate() | date:'shortTime' }}</p>
+        <p>Última actualización de datos: {{ currentTime() | date:'fullDate' }} a las {{ currentTime() | date:'shortTime' }}</p>
       </footer>
     } @else {
-      <p class="text-center text-lg text-amber-700">Cargando datos del paciente...</p>
+      <p class="text-center text-lg text-yellow-700">Cargando datos del paciente...</p>
     }
   </main>
 </div>

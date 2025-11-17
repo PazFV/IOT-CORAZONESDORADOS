@@ -15,15 +15,16 @@ export class HistoryChartComponent {
   data = input.required<any[]>();
   chartType = input.required<'bar' | 'line'>();
   unit = input<string>('');
+  lineColor = input<string>('#ca8a04'); // default: yellow-600
 
   constructor(private sanitizer: DomSanitizer) {}
   
   // For Bar Chart
   getActivityClass(level: ActivityLevel): string {
     switch (level) {
-      case 'normal': return 'h-20 bg-amber-500';
-      case 'low': return 'h-10 bg-amber-400';
-      case 'none': return 'h-2 bg-amber-300';
+      case 'normal': return 'h-20 bg-yellow-500';
+      case 'low': return 'h-10 bg-yellow-400';
+      case 'none': return 'h-2 bg-yellow-300';
       default: return 'h-0';
     }
   }
