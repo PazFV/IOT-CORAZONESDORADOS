@@ -20,7 +20,11 @@ export class DailySummaryComponent {
   isLoading = signal<boolean>(false);
   error = signal<string>('');
 
-  private readonly ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // The 'process.env.API_KEY' is not available in the browser, 
+  // causing a ReferenceError. Using a placeholder to prevent the app from crashing.
+  // The API call will fail gracefully until a valid key is provided through a
+  // browser-compatible mechanism.
+  private readonly ai = new GoogleGenAI({ apiKey: 'API_KEY_NOT_FOUND' });
 
   async generateSummary(): Promise<void> {
     this.isLoading.set(true);
@@ -31,6 +35,8 @@ export class DailySummaryComponent {
     const prompt = this.createPrompt(data);
 
     try {
+      // This will likely fail due to the invalid API key, but it will be caught
+      // and handled, preventing the application from crashing.
       const response = await this.ai.models.generateContent({
         model: 'gemini-2.5-flash',
         contents: prompt,
