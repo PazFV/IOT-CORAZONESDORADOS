@@ -6,11 +6,12 @@ import { DataPanelComponent } from './components/data-panel/data-panel.component
 import { HistoryChartComponent } from './components/history-chart/history-chart.component';
 import { HouseMapComponent } from './components/house-map/house-map.component';
 import { PatientData } from './models/patient-data.model';
+import { DailySummaryComponent } from './components/daily-summary/daily-summary.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, DatePipe, DataPanelComponent, HistoryChartComponent, HouseMapComponent],
+  imports: [CommonModule, DatePipe, DataPanelComponent, HistoryChartComponent, HouseMapComponent, DailySummaryComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
