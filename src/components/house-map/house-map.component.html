@@ -1,0 +1,32 @@
+<div class="bg-white p-6 rounded-xl shadow-md h-full">
+  <h3 class="text-lg font-medium text-yellow-900 mb-4">Ubicación Actual: {{ currentRoom() }}</h3>
+  <div class="relative aspect-video bg-yellow-50 rounded-lg p-4">
+    <!-- Grid-based House Layout -->
+    <div class="grid grid-cols-2 grid-rows-2 w-full h-full gap-2" 
+         style="grid-template-areas: 'dormitorio bano' 'sala cocina';">
+      
+      @for(room of rooms; track room.name) {
+        <div 
+          class="border-2 border-dashed border-yellow-300 rounded-md flex items-center justify-center"
+          [style.grid-area]="room.gridArea">
+          <span class="text-sm font-medium text-yellow-700">{{ room.name }}</span>
+        </div>
+      }
+    </div>
+    
+    <!-- Senior Icon -->
+    <div class="absolute w-12 h-12 transition-all duration-1000 ease-in-out" 
+         [style.top]="'calc(' + iconPosition().top + ' - 1.5rem)'" 
+         [style.left]="'calc(' + iconPosition().left + ' - 1.5rem)'">
+      <div class="relative w-full h-full">
+        <div class="absolute inset-0 bg-yellow-500 rounded-full opacity-30 animate-ping"></div>
+        <div class="relative flex items-center justify-center bg-white rounded-full w-12 h-12 shadow-lg">
+          <!-- Senior face SVG icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-slate-700" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-1.5 3c.3-.14.6-.25.9-.33.3.08.6.19.9.33.23.1.44.23.63.38.38.28.69.64.91.05.22-.59-.28-1.09-.28-1.09s-1.4-1.34-2.26-1.34c-.86 0-2.26 1.34-2.26 1.34s-.5 1.68.07 2.13c.57-.44.83-.75.89-.87zm1.5 9.5c-2.5 0-4.7-1.2-6-3.2.1-.5.4-1 .9-1.4 1.2-1.1 2.9-1.9 4.9-2.2.1 1.5.7 2.8 1.5 3.8.8-1 1.4-2.3 1.5-3.8 2 .3 3.7 1.1 4.9 2.2.5.4.8.9.9 1.4-1.3 2-3.5 3.2-6 3.2z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

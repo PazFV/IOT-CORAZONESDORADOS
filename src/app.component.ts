@@ -4,12 +4,13 @@ import { CommonModule, DatePipe } from '@angular/common';
 import { IotDataService } from './services/iot-data.service';
 import { DataPanelComponent } from './components/data-panel/data-panel.component';
 import { HistoryChartComponent } from './components/history-chart/history-chart.component';
+import { HouseMapComponent } from './components/house-map/house-map.component';
 import { PatientData } from './models/patient-data.model';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, DatePipe, DataPanelComponent, HistoryChartComponent],
+  imports: [CommonModule, DatePipe, DataPanelComponent, HistoryChartComponent, HouseMapComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

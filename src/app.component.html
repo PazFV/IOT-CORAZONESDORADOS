@@ -39,33 +39,33 @@
       </div>
 
       <!-- Main Data Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-        <app-data-panel 
-          title="Ubicación Actual" 
-          [value]="data.currentRoom" 
-          [iconPath]="locationIcon" 
-        />
-        <app-data-panel 
-          title="Pasos Diarios" 
-          [value]="data.dailyStepCount"
-          unit="pasos" 
-          [iconPath]="stepsIcon"
-          colorClass="text-green-600"
-        />
-         <app-data-panel 
-          title="Ritmo Cardíaco" 
-          [value]="data.currentHeartRate"
-          unit="BPM" 
-          [iconPath]="heartIcon"
-          colorClass="text-red-600"
-        />
-        <app-data-panel 
-          title="Temperatura Corporal" 
-          [value]="data.currentTemperature | number:'1.1-1'"
-          unit="°C" 
-          [iconPath]="tempIcon"
-          colorClass="text-blue-600"
-        />
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <div class="lg:col-span-2">
+          <app-house-map [currentRoom]="data.currentRoom"></app-house-map>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6">
+            <app-data-panel 
+              title="Pasos Diarios" 
+              [value]="data.dailyStepCount"
+              unit="pasos" 
+              [iconPath]="stepsIcon"
+              colorClass="text-green-600"
+            />
+             <app-data-panel 
+              title="Ritmo Cardíaco" 
+              [value]="data.currentHeartRate"
+              unit="BPM" 
+              [iconPath]="heartIcon"
+              colorClass="text-red-600"
+            />
+            <app-data-panel 
+              title="Temperatura Corporal" 
+              [value]="data.currentTemperature | number:'1.1-1'"
+              unit="°C" 
+              [iconPath]="tempIcon"
+              colorClass="text-blue-600"
+            />
+        </div>
       </div>
 
       <!-- Charts Grid -->
