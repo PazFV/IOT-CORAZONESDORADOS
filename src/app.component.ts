@@ -33,19 +33,19 @@ export class AppComponent {
     this.currentTime(); // Rerun when time changes
     const data = this.patientData();
     if (data.fallDetected) {
-      return { text: '¡ALERTA DE CAÍDA!', level: 'alert' };
+      return { text: '¡ALERTA DE CAÍDA!', level: 'alert', icon: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z' };
     }
     
     const lastMove = new Date(data.lastMovementTimestamp).getTime();
     const diffMinutes = (new Date().getTime() - lastMove) / (1000 * 60);
 
     if (diffMinutes > 30) {
-       return { text: 'Inactivo por mucho tiempo', level: 'warning' };
+       return { text: 'Inactivo por mucho tiempo', level: 'warning', icon: 'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z' };
     }
     if (data.isMoving) {
-      return { text: 'Activo', level: 'ok' };
+      return { text: 'Activo', level: 'ok', icon: 'M4.5 12.75l6 6 9-13.5' };
     }
-    return { text: 'En Reposo', level: 'info' };
+    return { text: 'En Reposo', level: 'info', icon: 'M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z' };
   });
 
   timeSinceLastMovementText = computed(() => {

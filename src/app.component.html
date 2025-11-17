@@ -1,10 +1,17 @@
-<div class="min-h-screen text-slate-800 p-4 sm:p-6 lg:p-8">
+<div class="min-h-screen p-4 sm:p-6 lg:p-8">
   <main class="max-w-7xl mx-auto">
     
     <!-- Header -->
-    <header class="text-center mb-8">
-      <h1 class="font-display text-4xl sm:text-5xl font-bold text-yellow-900">Corazones Dorados</h1>
-      <p class="text-yellow-800/80 mt-2">Monitoreo de bienestar en tiempo real</p>
+    <header class="flex items-center justify-center space-x-4 mb-10 text-center sm:text-left">
+      <div class="bg-amber-100 p-4 rounded-2xl hidden sm:block">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold text-slate-800">Corazones Dorados</h1>
+        <p class="text-slate-600 mt-2">Monitoreo de bienestar en tiempo real</p>
+      </div>
     </header>
 
     @if (patientData(); as data) {
@@ -12,7 +19,7 @@
 
       <!-- Fall Alert -->
       @if (data.fallDetected) {
-        <div class="bg-red-500 text-white rounded-xl shadow-lg p-6 mb-8 flex items-center space-x-4 animate-pulse">
+        <div class="bg-rose-500 text-white rounded-2xl shadow-lg p-6 mb-8 flex items-center space-x-4 animate-pulse">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-12 h-12">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
           </svg>
@@ -24,19 +31,23 @@
       }
 
       <!-- Status Card -->
-      <div class="mb-8 p-4 rounded-xl shadow-md" 
-           [class.bg-green-100]="status.level === 'ok'"
-           [class.bg-blue-100]="status.level === 'info'"
-           [class.bg-yellow-200]="status.level === 'warning'"
-           [class.bg-red-200]="status.level === 'alert'">
-        <p class="text-center font-semibold"
-           [class.text-green-800]="status.level === 'ok'"
-           [class.text-blue-800]="status.level === 'info'"
-           [class.text-yellow-800]="status.level === 'warning'"
-           [class.text-red-800]="status.level === 'alert'">
-          Estado General: {{ status.text }}
-        </p>
+      <div class="mb-8 p-4 sm:p-6 rounded-2xl shadow-sm"
+           [class.bg-emerald-100]="status.level === 'ok'"
+           [class.bg-sky-100]="status.level === 'info'"
+           [class.bg-amber-100]="status.level === 'warning'"
+           [class.bg-rose-100]="status.level === 'alert'">
+        <div class="flex items-center justify-center space-x-3"
+           [class.text-emerald-800]="status.level === 'ok'"
+           [class.text-sky-800]="status.level === 'info'"
+           [class.text-amber-800]="status.level === 'warning'"
+           [class.text-rose-800]="status.level === 'alert'">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+             <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="status.icon" />
+          </svg>
+          <p class="font-semibold text-lg">{{ status.text }}</p>
+        </div>
       </div>
+
 
       <!-- Main Data Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
@@ -49,21 +60,24 @@
               [value]="data.dailyStepCount"
               unit="pasos" 
               [iconPath]="stepsIcon"
-              colorClass="text-green-600"
+              colorClass="text-emerald-600"
+              bgColorClass="bg-emerald-100"
             />
              <app-data-panel 
               title="Ritmo Cardíaco" 
               [value]="data.currentHeartRate"
               unit="BPM" 
               [iconPath]="heartIcon"
-              colorClass="text-red-600"
+              colorClass="text-rose-600"
+              bgColorClass="bg-rose-100"
             />
             <app-data-panel 
               title="Temperatura Corporal" 
               [value]="data.currentTemperature | number:'1.1-1'"
               unit="°C" 
               [iconPath]="tempIcon"
-              colorClass="text-blue-600"
+              colorClass="text-sky-600"
+              bgColorClass="bg-sky-100"
             />
         </div>
       </div>
@@ -77,7 +91,8 @@
             [value]="getStatusText(data.isMoving)"
             [subValue]="timeSinceLastMovementText()"
             [iconPath]="activityIcon"
-            colorClass="text-purple-600"
+            colorClass="text-violet-600"
+            bgColorClass="bg-violet-100"
             />
         </div>
         <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -91,7 +106,7 @@
                 chartType="line"
                 [data]="data.temperatureHistory"
                 unit="°C"
-                lineColor="#3b82f6"
+                lineColor="#0ea5e9"
             />
         </div>
          <div class="lg:col-span-3">
@@ -100,7 +115,7 @@
               chartType="line"
               [data]="data.heartRateHistory"
               unit="BPM"
-              lineColor="#ef4444"
+              lineColor="#f43f5e"
             />
          </div>
       </div>
@@ -111,7 +126,7 @@
         <p>Última actualización de datos: {{ currentTime() | date:'fullDate' }} a las {{ currentTime() | date:'shortTime' }}</p>
       </footer>
     } @else {
-      <p class="text-center text-lg text-yellow-700">Cargando datos del paciente...</p>
+      <p class="text-center text-lg text-amber-700">Cargando datos del paciente...</p>
     }
   </main>
 </div>

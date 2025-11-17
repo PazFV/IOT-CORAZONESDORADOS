@@ -1,15 +1,16 @@
-<div class="bg-white p-6 rounded-xl shadow-md h-full">
-  <h3 class="text-lg font-medium text-yellow-900 mb-4">Ubicación Actual: {{ currentRoom() }}</h3>
-  <div class="relative aspect-video bg-yellow-50 rounded-lg p-4">
+<div class="bg-white p-6 rounded-2xl shadow-sm h-full">
+  <h3 class="text-lg font-medium text-slate-700 mb-4">Ubicación Actual: {{ currentRoom() }}</h3>
+  <div class="relative aspect-video bg-slate-50 rounded-lg p-4">
     <!-- Grid-based House Layout -->
     <div class="grid grid-cols-2 grid-rows-2 w-full h-full gap-2" 
          style="grid-template-areas: 'dormitorio bano' 'sala cocina';">
       
       @for(room of rooms; track room.name) {
         <div 
-          class="border-2 border-dashed border-yellow-300 rounded-md flex items-center justify-center"
+          class="border border-slate-200 rounded-md flex items-center justify-center transition-colors duration-500"
+          [class.bg-amber-100]="room.name === currentRoom()"
           [style.grid-area]="room.gridArea">
-          <span class="text-sm font-medium text-yellow-700">{{ room.name }}</span>
+          <span class="text-sm font-medium text-slate-600">{{ room.name }}</span>
         </div>
       }
     </div>
@@ -19,7 +20,7 @@
          [style.top]="'calc(' + iconPosition().top + ' - 1.5rem)'" 
          [style.left]="'calc(' + iconPosition().left + ' - 1.5rem)'">
       <div class="relative w-full h-full">
-        <div class="absolute inset-0 bg-yellow-500 rounded-full opacity-30 animate-ping"></div>
+        <div class="absolute inset-0 bg-amber-500 rounded-full opacity-30 animate-ping"></div>
         <div class="relative flex items-center justify-center bg-white rounded-full w-12 h-12 shadow-lg">
           <!-- Senior face SVG icon -->
           <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-slate-700" viewBox="0 0 24 24" fill="currentColor">

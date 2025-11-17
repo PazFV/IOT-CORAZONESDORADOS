@@ -15,22 +15,21 @@ export class HistoryChartComponent {
   data = input.required<any[]>();
   chartType = input.required<'bar' | 'line'>();
   unit = input<string>('');
-  lineColor = input<string>('#ca8a04'); // default: yellow-600
+  lineColor = input<string>('#f59e0b'); // default: amber-500
 
   constructor(private sanitizer: DomSanitizer) {}
   
   // For Bar Chart
   getActivityClass(level: ActivityLevel): string {
     switch (level) {
-      case 'normal': return 'h-20 bg-yellow-500';
-      case 'low': return 'h-10 bg-yellow-400';
-      case 'none': return 'h-2 bg-yellow-300';
+      case 'normal': return 'h-20 bg-amber-500';
+      case 'low': return 'h-10 bg-amber-400';
+      case 'none': return 'h-2 bg-amber-300';
       default: return 'h-0';
     }
   }
 
-  // For Line Chart
-  svgPath = computed<SafeHtml>(() => {
+  private pathD = computed<string>(() => {
     if (this.chartType() !== 'line' || this.data().length < 2) {
       return '';
     }
@@ -49,8 +48,22 @@ export class HistoryChartComponent {
       return `${x},${y}`;
     });
 
-    const pathD = "M" + points.join(" L");
-    return this.sanitizer.bypassSecurityTrustHtml(pathD);
+    return "M" + points.join(" L");
+  });
+
+  // For Line Chart
+  svgPath = computed<SafeHtml>(() => {
+    const path = this.pathD();
+    return path ? this.sanitizer.bypassSecurityTrustHtml(path) : '';
+  });
+
+  svgAreaPath = computed<SafeHtml>(() => {
+    const path = this.pathD();
+    if (!path) return '';
+    const svgWidth = 320;
+    const svgHeight = 100;
+    const areaPathD = `${path} L ${svgWidth},${svgHeight} L 0,${svgHeight} Z`;
+    return this.sanitizer.bypassSecurityTrustHtml(areaPathD);
   });
 
   maxDataValue = computed(() => {

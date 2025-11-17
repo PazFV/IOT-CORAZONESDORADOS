@@ -14,5 +14,6 @@ export class DataPanelComponent {
   subValue = input<string>('');
   unit = input<string>('');
   iconPath = input.required<string>();
-  colorClass = input<string>('text-yellow-700');
+  colorClass = input<string>('text-amber-700');
+  bgColorClass = input<string>('bg-amber-100');
 }
